@@ -1,0 +1,180 @@
+/* RukoTalk 公式ドキュメント カスタムテーマ
+ * 方針: 落ち着いたダーク基調（チャコールグレー）、ネオン発光・サイバー風を排した実用デザイン
+ */
+
+:root {
+  --vp-font-family-base: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-font-family-mono: "Cascadia Mono", "Consolas", "Yu Gothic UI", monospace;
+
+  /* 共通ブランドアクセント（控えめなスレートブルー） */
+  --vp-c-brand-1: #4f7ec4;
+  --vp-c-brand-2: #3d6cb3;
+  --vp-c-brand-3: #335c9c;
+  --vp-c-brand-soft: rgba(79, 126, 196, 0.14);
+
+  /* ルート別アクセント */
+  --rt-text-accent: #5b8fd9;
+  --rt-text-soft: rgba(91, 143, 217, 0.12);
+  --rt-voice-accent: #d47186;
+  --rt-voice-soft: rgba(212, 113, 134, 0.12);
+  --rt-plugin-bg: rgba(217, 155, 56, 0.16);
+  --rt-plugin-border: rgba(217, 155, 56, 0.45);
+  --rt-plugin-fg: #b87414;
+}
+
+.dark {
+  /* 落ち着いたチャコール系ダーク背景（純黒や青み強めのサイバー黒を避ける） */
+  --vp-c-bg: #17191e;
+  --vp-c-bg-alt: #13151a;
+  --vp-c-bg-elv: #1f2229;
+  --vp-c-bg-soft: #20232b;
+
+  --vp-c-border: #2e333f;
+  --vp-c-divider: #282c36;
+  --vp-c-gutter: #13151a;
+
+  --vp-c-text-1: #e6e8ee;
+  --vp-c-text-2: #b0b6c4;
+  --vp-c-text-3: #7f8799;
+
+  /* 控えめで視認性の高いスレートブルー */
+  --vp-c-brand-1: #7aa7e6;
+  --vp-c-brand-2: #6594d6;
+  --vp-c-brand-3: #4f7ec4;
+  --vp-c-brand-soft: rgba(122, 167, 230, 0.14);
+
+  /* ヒーロー見出しは単色寄りグラデーション（発光させない） */
+  --vp-home-hero-name-color: #edf0f7;
+  --vp-home-hero-image-background-image: none;
+
+  /* バッジ色 */
+  --rt-plugin-bg: rgba(217, 155, 56, 0.14);
+  --rt-plugin-border: rgba(226, 173, 82, 0.42);
+  --rt-plugin-fg: #e8be6b;
+}
+
+/* 要プラグイン動作バッジ */
+.plugin-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 4px;
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--rt-plugin-fg);
+  background-color: var(--rt-plugin-bg);
+  border: 1px solid var(--rt-plugin-border);
+  border-radius: 4px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+/* ルート識別ラベル（TEXT / VOICE） */
+.route-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-right: 4px;
+  font-size: 0.78em;
+  font-weight: 700;
+  line-height: 1.5;
+  border-radius: 4px;
+  vertical-align: 1px;
+}
+
+.route-tag--text {
+  color: #8cb8f5;
+  background-color: var(--rt-text-soft);
+  border: 1px solid rgba(91, 143, 217, 0.38);
+}
+
+.route-tag--voice {
+  color: #e695a6;
+  background-color: var(--rt-voice-soft);
+  border: 1px solid rgba(212, 113, 134, 0.38);
+}
+
+/* フロー図解コンテナ */
+.diagram-frame {
+  margin: 18px 0 24px;
+  padding: 16px;
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.diagram-frame p {
+  margin: 0;
+}
+
+.diagram-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-caption {
+  margin-top: 10px;
+  font-size: 0.85em;
+  color: var(--vp-c-text-2);
+  text-align: center;
+}
+
+/* スクリーンショット表示フレーム */
+.screenshot-frame {
+  margin: 16px 0 22px;
+  padding: 10px;
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+}
+
+.screenshot-frame p {
+  margin: 0;
+}
+
+.screenshot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+.screenshot-frame--compact img {
+  width: auto;
+  max-width: 100%;
+}
+
+.screenshot-caption {
+  margin-top: 8px;
+  font-size: 0.84em;
+  color: var(--vp-c-text-2);
+  text-align: center;
+}
+
+.screenshot-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0 22px;
+}
+
+.screenshot-pair .screenshot-frame {
+  margin: 0;
+}
+
+/* テーブルの視認性向上 */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  font-size: 0.93em;
+}
+
+/* 本文の読みやすさ調整 */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.78;
+}

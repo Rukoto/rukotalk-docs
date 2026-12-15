@@ -1,0 +1,14 @@
+{
+  "name": "rukotalk-docs",
+  "version": "3.0.0",
+  "private": true,
+  "description": "RukoTalk (るこトーク) 公式ドキュメント",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-label="VOICE パイプラインの処理フロー図">
+  <defs>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#D47186"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6D9BE0"/>
+    </marker>
+    <style>
+      text { font-family: "Yu Gothic UI", "Meiryo", sans-serif; }
+      .title { font-size: 15px; font-weight: 700; fill: #E6E8EE; }
+      .sec-label { font-size: 12px; font-weight: 700; fill: #E695A6; letter-spacing: 0.4px; }
+      .box-title { font-size: 13px; font-weight: 700; fill: #E6E8EE; }
+      .box-sub { font-size: 11px; fill: #A6AEBE; }
+      .badge-blue { font-size: 10.5px; font-weight: 700; fill: #8CB8F5; }
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="960" height="440" rx="10" fill="#181B22" stroke="#2F3543" stroke-width="1"/>
+
+  <!-- ヘッダーバー -->
+  <rect x="20" y="16" width="5" height="22" rx="2" fill="#D47186"/>
+  <text x="34" y="33" class="title">VOICE パイプライン — 単一マイクを整音し、変換・文字起こし・連携へ分岐する流れ</text>
+
+  <!-- カラム 1: 単一マイク入力 + 共通整音ハブ -->
+  <rect x="20" y="54" width="260" height="366" rx="8" fill="#1E222B" stroke="#313847" stroke-width="1"/>
+  <text x="34" y="77" class="sec-label">1. マイク入力 ＆ 共通整音ハブ</text>
+
+  <!-- マイク入力 -->
+  <rect x="34" y="92" width="232" height="54" rx="6" fill="#2A2228" stroke="#9C5164" stroke-width="1.3"/>
+  <text x="46" y="114" class="box-title">単一マイク入力</text>
+  <text x="46" y="133" class="box-sub">1 本のマイクを全機能へ共有配信</text>
+
+  <line x1="150" y1="146" x2="150" y2="164" stroke="#D47186" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+
+  <!-- 整音チェーン -->
+  <rect x="34" y="168" width="232" height="170" rx="6" fill="#252A36" stroke="#3C4559" stroke-width="1"/>
+  <text x="46" y="190" class="box-title">共通フロントエンド（整音）</text>
+  <text x="46" y="211" class="box-sub">1. ローカットフィルター</text>
+  <text x="46" y="230" class="box-sub">2. ノイズ抑制</text>
+  <text x="58" y="245" class="box-sub">Subtract / AI（DPDFNet・GTCRN）</text>
+  <text x="46" y="266" class="box-sub">3. 先読み咳払いオートミュート</text>
+  <text x="58" y="281" class="box-sub">Zipformer による自動遮断</text>
+  <text x="46" y="302" class="box-sub">4. ノイズゲート / コンプレッサー</text>
+  <text x="46" y="321" class="box-sub">5. リミッター（音割れ防止）</text>
+
+  <!-- マイクミュート注記 -->
+  <rect x="34" y="350" width="232" height="54" rx="6" fill="#222630" stroke="#3A4050" stroke-width="1"/>
+  <text x="46" y="371" class="box-title">共通マイクミュート対応</text>
+  <text x="46" y="390" class="box-sub">ヘッダー / ホットキーで全分岐を一括遮断</text>
+
+  <!-- 分岐線（ハブ -> 3系統） -->
+  <path d="M 280 230 L 302 230 L 302 108 L 320 108" fill="none" stroke="#D47186" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <line x1="280" y1="230" x2="320" y2="230" stroke="#D47186" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+  <path d="M 280 230 L 302 230 L 302 374 L 320 374" fill="none" stroke="#D47186" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+
+  <!-- 分岐 1: 加工音声出力・RVC -->
+  <rect x="324" y="54" width="616" height="100" rx="8" fill="#1E222B" stroke="#313847" stroke-width="1"/>
+  <text x="338" y="76" class="sec-label">分岐 A：加工音声出力 ＆ RVC ボイスチェンジャー</text>
+
+  <rect x="338" y="88" width="280" height="54" rx="6" fill="#252A36" stroke="#3C4559" stroke-width="1"/>
+  <text x="350" y="110" class="box-title">ダイレクト出力 / RVC 分離ワーカー</text>
+  <text x="350" y="128" class="box-sub">ContentVec ＋ RMVPE ＋ 声モデル（.onnx / .pth）</text>
+
+  <line x1="618" y1="115" x2="648" y2="115" stroke="#D47186" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+
+  <rect x="652" y="88" width="274" height="54" rx="6" fill="#2A2228" stroke="#9C5164" stroke-width="1.2"/>
+  <text x="664" y="110" class="box-title">仮想マイク・配信ソフトへ出力</text>
+  <text x="664" y="128" class="box-sub">出力先デバイス ＋ モニター出力を個別指定</text>
+
+  <!-- 分岐 2: 文字起こし（STT） -->
+  <rect x="324" y="166" width="616" height="162" rx="8" fill="#1E222B" stroke="#313847" stroke-width="1"/>
+  <text x="338" y="188" class="sec-label">分岐 B：ローカル文字起こし（STT）＆ 4 つの出力連携</text>
+
+  <!-- STT 本体 -->
+  <rect x="338" y="200" width="215" height="114" rx="6" fill="#252A36" stroke="#3C4559" stroke-width="1"/>
+  <text x="350" y="222" class="box-title">ローカル音声認識（STT）</text>
+  <text x="350" y="241" class="box-sub">Silero VAD ＋ Parakeet /</text>
+  <text x="350" y="257" class="box-sub">Nemotron（PTT プリロール対応）</text>
+  <line x1="350" y1="268" x2="541" y2="268" stroke="#383F50" stroke-width="1"/>
+  <text x="350" y="286" class="box-title">補正辞書 ＆ 禁止語句</text>
+  <text x="350" y="303" class="box-sub">誤認識補正・ブロック処理</text>
+
+  <!-- STT -> 4子機能 矢印 -->
+  <line x1="553" y1="257" x2="582" y2="257" stroke="#D47186" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+
+  <!-- 4 子機能（2x2 グリッド） -->
+  <rect x="586" y="200" width="166" height="53" rx="6" fill="#252A36" stroke="#3C4559" stroke-width="1"/>
+  <text x="596" y="220" class="box-title">テキスト出力・字幕</text>
+  <text x="596" y="237" class="box-sub">OBS / HTTP / SRT / Webhook</text>
+
+  <rect x="760" y="200" width="166" height="53" rx="6" fill="#252A36" stroke="#3C4559" stroke-width="1"/>
+  <text x="770" y="220" class="box-title">多言語翻訳</text>
+  <text x="770" y="237" class="box-sub">ローカル GGUF / LLM / DeepL</text>
+
+  <rect x="586" y="261" width="166" height="53" rx="6" fill="#252A36" stroke="#3C4559" stroke-width="1"/>
+  <text x="596" y="281" class="box-title">VRChat OSC</text>
+  <text x="596" y="298" class="box-sub">認識文・翻訳文をチャット送信</text>
+
+  <!-- TEXT との交差点 -->
+  <rect x="760" y="261" width="166" height="53" rx="6" fill="#202938" stroke="#5B8FD9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="770" y="279" class="badge-blue">TEXT 側エンジンへ合流</text>
+  <text x="770" y="298" class="box-title">ボイス発話（声当て）</text>
+
+  <!-- 分岐 3: VTube 連携 -->
+  <rect x="324" y="340" width="616" height="80" rx="8" fill="#1E222B" stroke="#313847" stroke-width="1"/>
+  <text x="338" y="362" class="sec-label">分岐 C：VTube Studio 連携</text>
+
+  <rect x="338" y="372" width="588" height="36" rx="6" fill="#252A36" stroke="#3C4559" stroke-width="1"/>
+  <text x="350" y="395" class="box-title">WebSocket 連携</text>
+  <text x="470" y="395" class="box-sub">音声に連動したリップシンク送信 ＋ 文字起こしキーワード連動ホットキー発火</text>
+</svg>
