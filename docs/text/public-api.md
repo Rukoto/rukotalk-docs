@@ -1,0 +1,85 @@
+# 公開 API v1・MCP サーバー
+
+RukoTalk Ver.4.0.0 では、配信オーバーレイ・外部自動化ツール・AI エージェント（Read-Only MCP）から RukoTalk の TTS・ライブ字幕・翻訳・辞書機能を安全に連携できる **公開 API v1（REST / WebSocket / SSE）** および **MCP サーバー** を搭載しています。
+
+::: warning 既定 OFF・ローカル ループバック限定
+公開 API v1 および MCP サーバーは初期状態で **無効（OFF）** です。
+利用する場合は <span class="ui-label">「⚙️ テキスト設定」</span>→<span class="ui-label">「🌐 サーバー ＆ エンジン連携」</span>→<span class="ui-label">「🌐 公開 API」</span> から明示的に有効化し、最小権限の Bearer トークンを発行してください。
+また、すべてのエンドポイントはローカル ループバック（`127.0.0.1` / `::1`）限定で動作し、外部ネットワークからの接続は拒否されます。
+:::
+
+<div class="diagram-frame">
+<span class="rt-zoom-pill" aria-hidden="true">クリックで拡大</span>
+
+![RukoTalk 公開 API v1・MCP セキュリティ構成図](/images/public-api-arch.svg)
+
+<div class="diagram-caption">公開 API v1・MCP のセキュリティゲートと Zero-Metadata 完全隔離</div>
+</div>
+
+## クイックスタート
+
+1. `⚙️ テキスト設定` タブの **「🌐 サーバー ＆ エンジン連携」** カードから **「🌐 公開 API」** ボタンを開きます。
+2. **「公開 API v1（REST / WebSocket / SSE）を有効にする」** を ON にします（AI エージェントから参照する場合は **「MCP サーバー（POST /mcp/v1）を有効にする」** も ON にします）。
+3. **「API トークン管理」** タブでクライアント名と必要最小限のスコープを選び、**「トークン発行」** をクリックします（`rkt_...` は 1 回のみ表示されます）。
+4. **「保存」** をクリックすると、標準ポート **`65109`** で待ち受けが開始されます。
+
+```powershell
+curl.exe -H "Authorization: Bearer rkt_YOUR_TOKEN" http://127.0.0.1:65109/api/v1/health
+```
+
+### オフライン Playground ＆ OpenAPI 3.1
+
+公開 API が有効な間、外部 CDN 通信なしの完全オフライン環境で対話型ドキュメントと仕様 JSON を参照できます。
+
+- **オフライン Playground**: `http://127.0.0.1:65109/api/v1/docs`
+- **OpenAPI 3.1 スキーマ**: `http://127.0.0.1:65109/api/v1/openapi.json`
+- **自動発見ファイル**: 起動中は `%AppData%\RukoTalk\runtime.json` に現在のポート・エンドポイント情報が出力されます（トークン等の秘密情報は含まれません）。
+
+## 認証・スコープ・配信事故防止ガード
+
+- **Bearer 認証 ＆ DPAPI 保護**: すべての保護エンドポイントは `Authorization: Bearer rkt_...` ヘッダーで認証します（クエリ文字列へのトークン指定は漏洩防止のため常に `400` で拒否）。トークンは `%AppData%\RukoTalk\public_api_auth.dat` に Windows DPAPI で暗号化保存されます。
+- **二層レート制限**: 全体枠（既定 120 回/分）に加え、発話・字幕・翻訳・辞書更新専用の厳しめ書き込み枠（既定 20 回/分）を別枠で適用します。
+- **クラウド課金・正規表現の既定ブロック**: クラウド従量課金 TTS の発話、外部クラウド翻訳 API（二重同意ガード）、正規表現による辞書登録は既定でブロックされます。
+- **ヘッダー緊急遮断（`API 遮断`）**: 公開 API 有効時はメイン画面ヘッダーに `API 遮断` ボタンが表示され、ワンクリックで公開 API / MCP を即 OFF にして稼働中の公開 API WebSocket / SSE 接続のみを強制切断できます（公式プラグインや OBS 字幕には影響しません）。
+
+| スコープ | 用途 |
+| :--- | :--- |
+| `read` | 状態・エンジン・話者・キャスト・キュー・字幕・辞書参照、SSE / WS 購読 |
+| `tts:write` | 発話投入・一時停止・再開・ミュート・解除・スキップ・全消去 |
+| `subtitle:write` | ライブ字幕送出・スタイル更新・字幕消去 |
+| `translate:run` | テキスト翻訳実行（外部クラウド翻訳は二重同意時のみ許可） |
+| `dictionary:write` | ユーザー単語辞書・音声認識補正辞書の登録／更新（2 文字以上必須） |
+| `mcp` | Read-Only MCP サーバー（`/mcp/v1`）専用。**書き込み系スコープとは同時付与不可（構造的排他）** |
+
+## 上流規約保護（Zero-Metadata 完全隔離）
+
+コメントビューアー（わんコメ / NCV）の利用規約を厳守し、視聴者コメントの再配信や API プロキシ化を構造的に防ぐため、以下を徹底しています。
+
+- キュー参照・WebSocket / SSE イベント・MCP のすべてにおいて、**コメントビューアー由来のタスクは本文・投稿者名・ID だけでなく存在や件数自体も完全不可視**です。
+- 公開 API からは **公開 API 自身が投入したタスクのみ** 参照・スキップ・クリアできます。
+- キャスト一覧では視聴者ユーザー ID を一切開示せず、エンジン状態参照でも商用エディターの自動起動やクラウドプローブ通信を行いません。
+
+## 主なエンドポイント構成
+
+### REST API v1（`/api/v1/...`）
+
+| 分類 | 主なパス | 概要 |
+| :--- | :--- | :--- |
+| **System / Docs** | `GET /api/v1/health`, `/info`, `/engines`, `/voices`, `/casts`, `/openapi.json`, `/docs` | 稼働状態・キャッシュ済みエンジン状態・話者・キャスト・仕様取得 |
+| **TTS** | `GET /api/v1/tts/queue`, `POST /api/v1/tts/speak`, `/pause`, `/resume`, `/mute`, `/unmute`, `/skip`, `/clear` | 公開 API 由来キューの確認・発話投入・再生制御 |
+| **Subtitles** | `GET/DELETE /api/v1/subtitles`, `GET/POST/DELETE /api/v1/subtitles/{channel}`, `PATCH .../style` | OBS 音声字幕の送出・スタイル変更・消去（2 段コラボレーン対応） |
+| **Translation / Dictionary** | `POST /api/v1/translate`, `GET/POST /api/v1/dictionary/words`, `/dictionary/asr` | テキスト翻訳・単語辞書／ASR 補正辞書の検索と登録 |
+| **SSE** | `GET /api/v1/events/stream` | `Last-Event-ID` / `sinceSeq` リプレイ対応のリアルタイムイベント配信 |
+
+### WebSocket 統合チャンネル（`ws://127.0.0.1:65109/ws/v1`）
+
+- Upgrade ヘッダー認証（Node.js / Python / C# 向け）および初回 `auth` フレーム認証（ブラウザー / OBS 向け）に対応します。
+- `subscribe`（`sinceSeq` リプレイ対応）で `tts.*` / `stt.*` / `subtitle.*` / `engine.health` / `audio.level` を購読でき、双方向 RPC（`tts.speak`・`subtitle.publish` 等）も実行できます。
+
+### MCP サーバー（`POST /mcp/v1` / 完全 Read-Only）
+
+Model Context Protocol（Streamable HTTP / JSON-RPC 2.0）に準拠し、AI エージェントによる安全な状態診断・辞書検索向けに **6 リソース・7 ツール（完全 Read-Only）** を提供します。
+
+- **リソース（6 種）**: `rukotalk://info`, `rukotalk://engines`, `rukotalk://voices`, `rukotalk://casts`, `rukotalk://tts/queue`, `rukotalk://subtitles`
+- **ツール（7 種）**: `rukotalk_get_status`, `rukotalk_list_voices`, `rukotalk_list_casts`, `rukotalk_get_queue`, `rukotalk_get_subtitles`, `rukotalk_list_dictionary_words`, `rukotalk_list_asr_dictionary`
+- Claude Code / Claude Desktop / Cursor / VS Code / Antigravity 向けの設定 JSON は、アプリ内の公開 API 設定ダイアログ **「MCP ＆ 接続ガイド」** タブからワンクリックでコピーできます。

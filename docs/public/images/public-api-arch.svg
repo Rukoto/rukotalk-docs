@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="RukoTalk 公開 API v1・MCP セキュリティ構成図">
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#7D879B"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6EA2EE"/>
+    </marker>
+    <style>
+      text { font-family: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #F1F5F9; }
+      .sec { font-size: 12px; font-weight: 600; fill: #94A3B8; }
+      .bt { font-size: 14.5px; font-weight: 700; fill: #F1F5F9; }
+      .bs { font-size: 12px; fill: #CBD5E1; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="420" rx="12" fill="#151820" stroke="#2D3445" stroke-width="1"/>
+  <text x="28" y="38" class="title">公開 API v1 ＆ MCP は同一 PC 内のみ許可し、視聴者コメントを完全隔離</text>
+
+  <!-- 左: クライアント -->
+  <text x="28" y="74" class="sec">接続元（同一 PC 内限定）</text>
+
+  <rect x="28" y="86" width="234" height="90" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="44" y="114" class="bt">配信ツール・OBS オーバーレイ</text>
+  <text x="44" y="136" class="bs">REST / WebSocket / SSE</text>
+  <text x="44" y="156" class="bs">Bearer rkt_... ヘッダー認証</text>
+
+  <rect x="28" y="190" width="234" height="90" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="44" y="218" class="bt">AI エージェント（MCP）</text>
+  <text x="44" y="240" class="bs">POST /mcp/v1（JSON-RPC 2.0）</text>
+  <text x="44" y="260" class="bs">mcp スコープ（書込排他）</text>
+
+  <rect x="28" y="294" width="234" height="92" rx="8" fill="#191B22" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="44" y="322" class="bt" fill="#CBD5E1">✕ 外部ネットワーク / LAN</text>
+  <text x="44" y="344" class="bs">403 LOOPBACK_ONLY</text>
+  <text x="44" y="364" class="bs">既定 OFF・常時ブロック</text>
+
+  <line x1="262" y1="131" x2="298" y2="131" stroke="#7D879B" stroke-width="1.6" marker-end="url(#arr-m)"/>
+  <line x1="262" y1="235" x2="298" y2="235" stroke="#7D879B" stroke-width="1.6" marker-end="url(#arr-m)"/>
+
+  <!-- 中央: ガード層（ブランドブルーで主役） -->
+  <text x="304" y="74" class="sec">セキュリティゲート（Port 65109）</text>
+
+  <rect x="304" y="86" width="320" height="300" rx="10" fill="#1A202E" stroke="#4F80D1" stroke-width="1.5"/>
+  <rect x="322" y="104" width="284" height="58" rx="7" fill="#202635" stroke="#364056" stroke-width="1"/>
+  <text x="336" y="129" class="bt">1. ループバック ＆ Origin 検証</text>
+  <text x="336" y="149" class="bs">127.0.0.1 / ::1 限定・クエリ認証禁止</text>
+
+  <rect x="322" y="174" width="284" height="58" rx="7" fill="#202635" stroke="#364056" stroke-width="1"/>
+  <text x="336" y="199" class="bt">2. DPAPI トークン ＆ スコープ制御</text>
+  <text x="336" y="219" class="bs">public_api_auth.dat・SHA-256 ハッシュ</text>
+
+  <rect x="322" y="244" width="284" height="58" rx="7" fill="#202635" stroke="#364056" stroke-width="1"/>
+  <text x="336" y="269" class="bt">3. 二層レート制限 ＆ 課金ガード</text>
+  <text x="336" y="289" class="bs">全体 120/分・書込 20/分・クラウド既定禁止</text>
+
+  <rect x="322" y="314" width="284" height="54" rx="7" fill="#271E22" stroke="#B91C1C" stroke-width="1"/>
+  <text x="336" y="338" class="bt" fill="#FCA5A5">ヘッダー緊急遮断（API 遮断）</text>
+  <text x="336" y="357" class="bs">ワンクリックで即 OFF・WS / SSE 強制切断</text>
+
+  <line x1="624" y1="184" x2="660" y2="184" stroke="#6EA2EE" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- 右: アクセス境界（白黒でも区別できるよう ○ / ✕ 明示） -->
+  <text x="666" y="74" class="sec">Zero-Metadata 完全隔離</text>
+
+  <rect x="666" y="86" width="426" height="172" rx="10" fill="#1D212C" stroke="#4F80D1" stroke-width="1.2"/>
+  <text x="684" y="114" class="bt" fill="#93C5FD">○ 公開 API / MCP からアクセス可能</text>
+  <text x="684" y="140" class="bs">・公開 API 自身が投入した TTS タスク（origin: public_api）</text>
+  <text x="684" y="162" class="bs">・OBS 音声字幕チャンネル送出 / スタイル更新 / 取得</text>
+  <text x="684" y="184" class="bs">・テキスト翻訳（クラウド翻訳は二重同意 ON 時のみ）</text>
+  <text x="684" y="206" class="bs">・単語辞書 / ASR 補正辞書（正規表現は既定禁止）</text>
+  <text x="684" y="228" class="bs">・MCP（6 リソース・7 ツール / 完全 Read-Only 診断）</text>
+
+  <rect x="666" y="272" width="426" height="114" rx="10" fill="#191B22" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="684" y="300" class="bt" fill="#FCA5A5">✕ 完全不可視（遮断領域）</text>
+  <text x="684" y="326" class="bs">・わんコメ / NCV 由来コメントの本文・名前・ID・件数・イベント</text>
+  <text x="684" y="348" class="bs">・キャスト編成内の視聴者ユーザー ID（有無フラグのみ）</text>
+  <text x="684" y="370" class="bs">・商用エディター自動起動 / クラウド課金 API プローブ通信</text>
+</svg>

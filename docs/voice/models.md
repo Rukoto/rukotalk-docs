@@ -15,14 +15,22 @@ RukoTalk はライセンス・規約にクリーンな設計を徹底するた�
 
 画面上では各モデルの配置状態（配置済み / 未配置）を確認でき、公式配布ページへのリンクと必要なファイル名のコピー機能を提供しています。各配布ページでライセンス・利用条件をご確認のうえ、指定フォルダーへ配置してください。
 
-## 管理対象カテゴリー
+## 必須・推奨・任意モデル一覧（`📦 モデル管理` 対象）
 
-| カテゴリー | 主な対象モデル |
-| :--- | :--- |
-| **音声認識（ASR）** | `Parakeet 0.6B` / `Nemotron 3.5 Streaming` |
-| **音声 AI（整音・検知）** | `DPDFNet` / `GTCRN`（AI ノイズ抑制）、`Zipformer`（先読み咳払い検知） |
-| **RVC ボイスチェンジャー** | `ContentVec` / `RMVPE` / 学習済み声モデル（`.onnx`・`.pth` のドラッグ＆ドロップ導入に対応） |
-| **ローカル翻訳** | GGUF 翻訳モデル（`LFM2-350M-ENJP-MT` 等） |
+| 分類 | モデル / モジュール | 区分 | 主なファイル・容量・備考 |
+| :--- | :--- | :---: | :--- |
+| **STT** | **`Silero VAD`** | <span class="rt-req rt-req--builtin">標準内蔵</span> | `silero_vad.onnx`（`MIT`・本体同梱） |
+| **STT** | **`Kanaria v1.0 INT8`** | <span class="rt-req rt-req--rec">基本推奨</span> | `encoder.q8.onnx` 等 4 ファイル・約 274 MB（`Apache-2.0`／高精度・高速確定／Lite 共通） |
+| **STT** | **`Nemotron 3.5 Japanese`** | <span class="rt-req rt-req--opt">追加推奨</span> | `encoder.q8.onnx` 等 5 ファイル・約 638 MB（`OpenMDW-1.1`／途中表示・ハイブリッド／Lite 共通） |
+| **AI 整音** | **`DPDFNet` / `GTCRN`** | <span class="rt-req rt-req--opt">ノイズ抑制時</span> | `dpdfnet2_48khz_hr.onnx` 等（`Apache-2.0` / `MIT`／本家のみ） |
+| **AI 整音** | **`Zipformer`** | <span class="rt-req rt-req--opt">咳払い遮断時</span> | `model.int8.onnx` ＋ `class_labels_indices.csv`（`Apache-2.0`／本家のみ） |
+| **RVC** | **`ContentVec`** | <span class="rt-req rt-req--must">RVC 必須</span> | `pytorch_model.bin`・約 189 MB（`MIT`・D&D 自動 ONNX 変換／本家のみ） |
+| **RVC** | **`RMVPE`** | <span class="rt-req rt-req--rec">RVC 推奨</span> | `rmvpe.onnx`・約 181 MB（`MIT`・未導入時は内蔵 YIN 代用／本家のみ） |
+| **RVC** | **学習済み声モデル** | <span class="rt-req rt-req--must">RVC 必須</span> | `.onnx` または `.pth`（各モデル規約準拠／本家のみ） |
+| **RVC** | **`.pth → .onnx` 変換環境** | <span class="rt-req rt-req--opt">変換時のみ</span> | `Tools\RvcConverter`（専用 Python・`.onnx` のみ時は不要） |
+| **翻訳** | **`LFM2-350M-ENJP-MT`** | <span class="rt-req rt-req--rec">GGUF 推奨</span> | 推奨 `Q8_0` 約 379 MB / 軽量 `Q4_K_M` 約 229 MB（`LFM Open License v1.0`／本家のみ） |
+
+※ 既存の旧 `Parakeet` モデル環境も互換動作に対応していますが、新規導入は精度・速度に優れる `Kanaria v1.0 INT8` を推奨します。
 
 ## RVC ローカル ONNX 変換モジュール
 

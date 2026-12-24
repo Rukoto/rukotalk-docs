@@ -28,13 +28,13 @@ RukoTalk は各種エンジンやモデルとの橋渡しを行うアプリケ�
   - **CeVIO AI**: 公式外部連携規約により個人の無償利用範囲限定・法人／業務利用不可・同時接続 1 クライアントとなります。
   - **A.I.VOICE**: 初代 A.I.VOICE の公式 API 連携専用です。法人・商用案件利用時はメーカーへの事前相談・別途契約が必要です。
 - **RVC モデルの禁止事項**: 第三者の音声を無断学習したモデルや、TTS ソフト（VOICEVOX / Aivis / CeVIO AI / VoiSona / A.I.VOICE / COEIROINK 等）の出力音声を学習元とした RVC モデルの作成・利用は各社規約で禁止されているため絶対に使用しないでください。
-- **外部 AI モデルのライセンス**: [モデル管理](/voice/models) から導入する外部 AI モデル（音声認識・ノイズ抑制・咳払い検知・RVC ベース・ローカル翻訳モデル等）を配信・動画等で利用する際は、各配布元のライセンス条項に従ってください（必要な帰属表記は `⚙️ システム・情報` タブのクレジットコピー機能からも確認・コピーできます）。
+- **外部 AI モデルのライセンス**: [モデル管理](/voice/models) から導入する外部 AI モデル（`Kanaria v1.0` [`Apache-2.0`]、`Nemotron 3.5 ASR Streaming Japanese` [`OpenMDW-1.1` / `NVIDIA Nemotron 3.5` 帰属を含む]、`Silero VAD` [`MIT`]、`DPDFNet` [`Apache-2.0`]、`GTCRN` [`MIT`]、`Zipformer` [`Apache-2.0`]、`LFM2-350M-ENJP-MT` [`LFM Open License v1.0`]、`ContentVec` [`MIT`]、`RMVPE` [`MIT`] 等）を配信・動画等で利用する際は、各配布元のライセンス条項に従ってください（必要な帰属表記は `⚙️ システム・情報` タブのクレジットコピー機能からも確認・コピーできます）。
 
 ## 4. 外部接続・プライバシー・セキュリティ
 
 - **クラウド API へのテキスト送信**: Aivis Cloud API や DeepL API などのクラウドサービスを有効にした場合、読み上げテキストや認識テキストが外部 API へ送信されます。配信コメントを送信する場合は、プライバシー保護の観点から名前を含めない設定（本文のみの匿名化）を推奨します。
-- **LAN 公開機能の注意**: TCP サーバーの LAN 公開機能は、利用者本人の家庭内 2PC 配信環境専用です。外部・第三者へ公開して共有音声合成サーバーとして運用することは各社規約で禁止されています。
-- **認証情報の保護**: VoiSona Talk・Aivis Cloud API・翻訳 API の認証情報や API キーは Windows DPAPI（ログインユーザー限定暗号化）でローカル保護され、設定バックアップやログには一切出力されません。
+- **ローカル専用サーバー設計（ループバック限定）**: 本家 RukoTalk の HTTP / WebSocket サーバーおよび [公開 API v1・MCP](/text/public-api) はすべてローカル ループバック（`127.0.0.1` / `::1`）限定で動作し、外部公開や共有音声合成サーバーとしての運用を行わない設計です（`RukoTalk Lite` の TCP LAN 公開機能を利用する場合も、利用者本人の家庭内 2PC 配信環境専用としてご利用ください）。
+- **認証情報の保護**: VoiSona Talk（`voisona_auth.dat`）・Aivis Cloud API（`aivis_cloud_auth.dat`）・翻訳 API（`translation_auth.dat`）・公開 API トークン（`public_api_auth.dat`）・OBS WebSocket（`obs_auth.dat`）・VTube Studio（`vts_auth.dat`）の認証情報や API キーはすべて Windows DPAPI（ログインユーザー限定暗号化）でローカル保護され、設定バックアップやログには一切出力されません。
 
 ## 5. お問い合わせ先
 

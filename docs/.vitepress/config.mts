@@ -10,18 +10,28 @@ export default defineConfig({
   cleanUrls: false,
 
   head: [
-    ['meta', { name: 'theme-color', content: '#17191E' }]
+    ['link', { rel: 'icon', href: '/rukotalk-docs/favicon.ico' }],
+    ['meta', { name: 'theme-color', content: '#14161C' }]
   ],
 
   themeConfig: {
-    siteTitle: 'RukoTalk ドキュメント',
+    logo: '/images/logo.png',
+    siteTitle: 'RukoTalk Docs',
 
     nav: [
       { text: 'はじめに', link: '/guide/install' },
       { text: 'TEXT', link: '/text/overview' },
       { text: 'VOICE', link: '/voice/overview' },
-      { text: 'システム・情報', link: '/system/info' },
-      { text: '留意事項など', link: '/notices' }
+      { text: '公開 API / MCP', link: '/text/public-api' },
+      {
+        text: 'リファレンス',
+        items: [
+          { text: 'FAQ・トラブル対処', link: '/guide/faq' },
+          { text: 'RukoTalk Lite との違い', link: '/guide/lite' },
+          { text: 'システム・情報', link: '/system/info' },
+          { text: '留意事項など', link: '/notices' }
+        ]
+      }
     ],
 
     sidebar: [
@@ -30,7 +40,9 @@ export default defineConfig({
         items: [
           { text: 'インストールと起動', link: '/guide/install' },
           { text: '画面の見方と共通操作', link: '/guide/interface' },
-          { text: 'やりたいことから探す', link: '/guide/use-cases' }
+          { text: 'やりたいことから探す', link: '/guide/use-cases' },
+          { text: 'RukoTalk Lite との違い', link: '/guide/lite' },
+          { text: 'FAQ・トラブル対処', link: '/guide/faq' }
         ]
       },
       {
@@ -45,7 +57,8 @@ export default defineConfig({
           { text: 'キャスト編成', link: '/text/cast' },
           { text: '無償エンジン', link: '/text/free-engines' },
           { text: '有償・クラウドエンジン', link: '/text/commercial-engines' },
-          { text: 'テキスト設定', link: '/text/settings' }
+          { text: 'テキスト設定', link: '/text/settings' },
+          { text: '公開 API v1・MCP', link: '/text/public-api' }
         ]
       },
       {

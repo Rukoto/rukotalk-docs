@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="RukoTalk Ver.4.0.0 全体エコシステム図">
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#7D879B"/>
+    </marker>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#6EA2EE"/>
+    </marker>
+    <style>
+      text { font-family: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #F1F5F9; }
+      .subtitle { font-size: 12.5px; fill: #94A3B8; }
+      .sec { font-size: 12px; font-weight: 600; fill: #94A3B8; }
+      .box-t { font-size: 14.5px; font-weight: 700; fill: #F1F5F9; }
+      .box-s { font-size: 12px; fill: #CBD5E1; }
+      .hub-t { font-size: 19px; font-weight: 700; fill: #F8FAFC; }
+      .pill { font-size: 11.5px; font-weight: 600; fill: #93C5FD; }
+    </style>
+  </defs>
+
+  <!-- 単色背景 -->
+  <rect x="0" y="0" width="1160" height="540" rx="12" fill="#151820" stroke="#2D3445" stroke-width="1"/>
+
+  <!-- タイトル（左揃え、装飾棒なし） -->
+  <text x="32" y="40" class="title">RukoTalk Ver.4.0.0 全体マップ — 入力・処理ハブ・出力と Lite 版の役割分担</text>
+  <text x="32" y="60" class="subtitle">すべてローカル ループバック限定（127.0.0.1 / ::1）・認証情報は DPAPI 保護</text>
+
+  <!-- 左: 入力 -->
+  <text x="32" y="94" class="sec">入力ソース</text>
+
+  <rect x="32" y="106" width="258" height="88" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="48" y="134" class="box-t">コメントビューアー</text>
+  <text x="48" y="156" class="box-s">わんコメ / NCV 専用プラグイン</text>
+  <text x="48" y="176" class="box-s">HTTP / WS 65109（自動切替）</text>
+
+  <rect x="32" y="208" width="258" height="88" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="48" y="236" class="box-t">マイク入力（単一・コラボ）</text>
+  <text x="48" y="258" class="box-s">配信者マイク ＋ 2 人コラボ用副入力</text>
+  <text x="48" y="278" class="box-s">（加工・RVC なしの字幕専用レーン）</text>
+
+  <rect x="32" y="310" width="258" height="100" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="48" y="338" class="box-t">外部ツール / AI エージェント</text>
+  <text x="48" y="360" class="box-s">・公開 API v1（REST / WS / SSE）</text>
+  <text x="48" y="380" class="box-s">・Read-Only MCP（/mcp/v1）</text>
+  <text x="48" y="400" class="box-s">・OBS WebSocket v5 配信・録画連動</text>
+
+  <!-- 矢印: 左 -> 中央（一方向・無彩色） -->
+  <path d="M 290 150 L 340 150 L 340 218 L 372 218" fill="none" stroke="#7D879B" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+  <line x1="290" y1="252" x2="372" y2="252" stroke="#7D879B" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+  <path d="M 290 360 L 340 360 L 340 288 L 372 288" fill="none" stroke="#7D879B" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+
+  <!-- 中央主役: RukoTalk（ここだけブランドブルー枠で主役化） -->
+  <rect x="378" y="106" width="388" height="304" rx="12" fill="#1A202E" stroke="#4F80D1" stroke-width="1.6"/>
+  <text x="402" y="140" class="hub-t">RukoTalk（本家）</text>
+  <rect x="614" y="120" width="130" height="26" rx="6" fill="#202D45" stroke="#4F80D1" stroke-width="1"/>
+  <text x="679" y="137" text-anchor="middle" class="pill">Port 65109 / DPAPI</text>
+
+  <rect x="402" y="160" width="340" height="68" rx="8" fill="#202635" stroke="#364056" stroke-width="1"/>
+  <text x="418" y="185" class="box-t">TEXT パイプライン</text>
+  <text x="418" y="206" class="box-s">13 辞書（19,075 語）・アクセント・アクション・キャスト編成</text>
+
+  <rect x="402" y="240" width="340" height="68" rx="8" fill="#202635" stroke="#364056" stroke-width="1"/>
+  <text x="418" y="265" class="box-t">VOICE パイプライン（初期値 OFF）</text>
+  <text x="418" y="286" class="box-s">8 段整音・5 バンド EQ・RVC・STT（Kanaria / Nemotron）</text>
+
+  <rect x="402" y="320" width="340" height="68" rx="8" fill="#202635" stroke="#364056" stroke-width="1"/>
+  <text x="418" y="345" class="box-t">安全・規約保護レイヤー</text>
+  <text x="418" y="366" class="box-s">Zero-Metadata 視聴者隔離・DPAPI 6 ストア・ヘッダー緊急遮断</text>
+
+  <!-- 矢印: 中央 -> 右（主役からの出力のみブランドブルー） -->
+  <path d="M 766 218 L 806 218 L 806 150 L 838 150" fill="none" stroke="#6EA2EE" stroke-width="1.8" marker-end="url(#arr-primary)"/>
+  <line x1="766" y1="252" x2="838" y2="252" stroke="#6EA2EE" stroke-width="1.8" marker-end="url(#arr-primary)"/>
+  <path d="M 766 288 L 806 288 L 806 360 L 838 360" fill="none" stroke="#6EA2EE" stroke-width="1.8" marker-end="url(#arr-primary)"/>
+
+  <!-- 右: 出力先 -->
+  <text x="844" y="94" class="sec">出力・連携先</text>
+
+  <rect x="844" y="106" width="284" height="88" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="860" y="134" class="box-t">全 9 音声合成エンジン</text>
+  <text x="860" y="156" class="box-s">無償 4 種 ＋ 商用 / クラウド 4 種</text>
+  <text x="860" y="176" class="box-s">＋ OS 標準音声（SAPI5）・2 系統出力</text>
+
+  <rect x="844" y="208" width="284" height="88" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="860" y="236" class="box-t">OBS 字幕・多言語翻訳・ログ</text>
+  <text x="860" y="258" class="box-s">WS リアルタイム字幕・2 段コラボ字幕</text>
+  <text x="860" y="278" class="box-s">GGUF / LLM / DeepL 翻訳・SRT / JSONL</text>
+
+  <rect x="844" y="310" width="284" height="100" rx="8" fill="#1D212C" stroke="#343C4F" stroke-width="1"/>
+  <text x="860" y="338" class="box-t">アバター・配信環境</text>
+  <text x="860" y="360" class="box-s">・VTube Studio（WS 8001）</text>
+  <text x="860" y="380" class="box-s">・VMC Protocol（UDP 39539）</text>
+  <text x="860" y="400" class="box-s">・VRChat OSC 口パク / チャット</text>
+
+  <!-- 下段: Lite 版の住み分け（控えめな破線枠） -->
+  <rect x="32" y="438" width="1096" height="76" rx="10" fill="#181C25" stroke="#475569" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="50" y="466" class="box-t">別エディション: RukoTalk Lite（旧来の棒読みちゃん互換・ニコ生 NCV 単体運用が必要な環境向け）</text>
+  <text x="50" y="492" class="box-s">NCV 単体運用・HTTP 50080 / TCP 50001 / BouyomiChan.exe / 2PC LAN ＋ 無償 4 エンジン・OS 標準音声 ＋ 同一公式プラグイン・13 辞書 ＋ ローカル STT・字幕・声当て</text>
+</svg>
