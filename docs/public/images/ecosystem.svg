@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="RukoTalk Ver.4.0.0 全体エコシステム図">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="RukoTalk Ver.4.1.0 全体エコシステム図">
   <defs>
     <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#7D879B"/>
@@ -22,7 +22,7 @@
   <rect x="0" y="0" width="1160" height="540" rx="12" fill="#151820" stroke="#2D3445" stroke-width="1"/>
 
   <!-- タイトル（左揃え、装飾棒なし） -->
-  <text x="32" y="40" class="title">RukoTalk Ver.4.0.0 全体マップ — 入力・処理ハブ・出力と Lite 版の役割分担</text>
+  <text x="32" y="40" class="title">RukoTalk Ver.4.1.0 全体マップ — 入力・処理ハブ・出力と Lite 版の役割分担</text>
   <text x="32" y="60" class="subtitle">すべてローカル ループバック限定（127.0.0.1 / ::1）・認証情報は DPAPI 保護</text>
 
   <!-- 左: 入力 -->

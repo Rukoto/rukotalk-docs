@@ -84,7 +84,7 @@ const pillars = [
         </div>
         <div class="diagram-frame rt-home-diagram">
           <span class="rt-zoom-pill" aria-hidden="true">クリックで拡大</span>
-          <img :src="withBase('/images/ecosystem.svg')" alt="RukoTalk Ver.4.0.0 エコシステム全体図" />
+          <img :src="withBase('/images/ecosystem.svg')" alt="RukoTalk Ver.4.1.0 エコシステム全体図" />
           <div class="diagram-caption">RukoTalk（本家）と RukoTalk Lite の役割分担・入力ソース・出力連携の全体像</div>
         </div>
       </section>

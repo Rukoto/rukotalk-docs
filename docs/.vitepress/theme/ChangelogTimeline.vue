@@ -37,11 +37,44 @@ const filterTabs: Array<{ id: ChangeTag; label: string }> = [
 
 const releases: ReleaseItem[] = [
   {
+    version: '4.1.0',
+    date: '2026-12-27',
+    title: 'セキュリティ監査対応・安定化・標準辞書拡充 (+155 語)・依存更新',
+    summary: 'WebSocket / 公開 API / 設定インポート / パス検証のセキュリティ強化、各種不具合修正、2025〜2026 年向け標準辞書拡充、および主要ランタイム更新を行ったアップデートです。',
+    isLatest: true,
+    changes: [
+      {
+        tag: 'security',
+        text: 'WebSocket 接続上限・Origin 厳格化・HTTP / 公開 API 保護を強化',
+        detail: '字幕 WS（既定 8）および未認証公開 API WS（既定 4）へ個別接続上限を追加し、拡張機能スキームの Origin は公開 API の明示許可時のみ受け付け、字幕系では拒否。// パス 404・トピック検証・cross-site 拒否・413 応答・監査ログ サニタイズも実施しました。'
+      },
+      {
+        tag: 'security',
+        text: '設定インポート検証・DPAPI 保護維持・UNC / SSRF / HTTPS ダウングレード防止を徹底',
+        detail: '不正 EXE パス・自動起動・クラウド送信同意・非標準外部 URL・公開 API / MCP・UNC パス・危険拡張子出力先を安全側へサニタイズし、辞書初期化時の DPAPI 暗号化維持や AppUpdateChecker の HTTPS ダウングレード中断を実装しました。'
+      },
+      {
+        tag: 'fix',
+        text: 'AudioEqWindow・公開 API WS・キュー停止・字幕クリア・プラグイン等の不具合を修正（本家・Lite 共通箇所含む）',
+        detail: '親ウィンドウ閉鎖競合・マルチモニター DPI 座標変換、WS セッション リーク／トークン失効レース、Clear/Skip/ミュート時の停止漏れ、他チャンネル字幕誤消去、RuntimeMemoryMonitor 並行破棄競合、わんコメ プラグインのポート更新待ち／受信バッファ解放などを修正しました。'
+      },
+      {
+        tag: 'improve',
+        text: '標準辞書を 7 辞書 +155 エントリ拡充（2025〜2026 年新語・難読漢字・AI・VTuber・ゲーム等）',
+        detail: '日本語読み補正・英字固有名詞・英語略称・VTuber・アニメ マンガ・ゲーム タイトル・デフォルト表現辞書を更新しました。'
+      },
+      {
+        tag: 'improve',
+        text: '主要依存パッケージ更新 ＆ 拡張ライフサイクル管理の共通化',
+        detail: 'ONNX Runtime Managed 1.28.0 / LLamaSharp 1.1.2 / RVC 変換 Python 依存（torch 2.16.0+cpu・onnx 1.24.0 等） / xunit.v3 4.0.4 へ更新し、拡張 DLL リース管理の共通化・Debug/Release 共通 TreatWarningsAsErrors を有効化しました。'
+      }
+    ]
+  },
+  {
     version: '4.0.0',
-    date: 'リリース準備中',
+    date: '2026-12-21',
     title: '独自 WS 移行・公開 API v1 / MCP 新設・RukoTalk Lite 分離',
     summary: 'コメントビューアー従属からの脱却と保守性・安全性強化を見据えたメジャーアップデートです。',
-    isLatest: true,
     changes: [
       {
         tag: 'breaking',
@@ -185,7 +218,7 @@ const releases: ReleaseItem[] = [
 
 const activeTag = ref<ChangeTag>('all')
 const query = ref('')
-const expandedVersions = ref<Set<string>>(new Set(['4.0.0', '3.1.0']))
+const expandedVersions = ref<Set<string>>(new Set(['4.1.0', '4.0.0']))
 
 function toggleVersion(version: string) {
   const next = new Set(expandedVersions.value)
@@ -199,7 +232,7 @@ function expandAll() {
 }
 
 function collapseAll() {
-  expandedVersions.value = new Set(['4.0.0'])
+  expandedVersions.value = new Set(['4.1.0'])
 }
 
 const filteredReleases = computed(() => {
