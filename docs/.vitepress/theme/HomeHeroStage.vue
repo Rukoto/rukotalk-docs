@@ -75,7 +75,7 @@ const consoleMeta = computed(() => {
           <div class="rt-brand-lockup__wordmark">
             <div class="rt-brand-lockup__name-row">
               <span class="rt-brand-lockup__name">RukoTalk</span>
-              <span class="rt-brand-lockup__ver">Ver.4.1.0</span>
+              <span class="rt-brand-lockup__ver">Ver.4.2.0</span>
             </div>
             <span class="rt-brand-lockup__sub">るこトーク 公式ドキュメント</span>
           </div>

@@ -48,7 +48,7 @@
 | **無償エンジン（4 種）＋ OS 標準音声** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応 |
 | **有償・クラウドエンジン（4 種）** | <span class="rt-cmp rt-cmp--best">◎</span>**対応**（Aivis Cloud / VoiSona / A.I.VOICE / CeVIO AI） | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
 | **標準同梱辞書（13 辞書・19,000 語超）** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応（本家と完全同一） |
-| **アクション・イベント・キャスト・NCV モニター** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応 |
+| **アクション・イベント・キャスト・プロファイル・NCV モニター** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応 |
 | **ローカル文字起こし（STT）・字幕・声当て** | <span class="rt-cmp rt-cmp--best">◎</span>**WS 字幕・2 段コラボ字幕対応** | <span class="rt-cmp rt-cmp--ok">○</span>対応（HTTP 字幕・SRT・Webhook・声当て） |
 | **マイク整音（8 段・5 バンド EQ）・RVC** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
 | **多言語翻訳（GGUF / LLM / DeepL）** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |

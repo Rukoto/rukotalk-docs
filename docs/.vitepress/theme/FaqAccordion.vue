@@ -64,6 +64,14 @@ const faqs: FaqItem[] = [
     linkHref: '/text/free-engines'
   },
   {
+    id: 'custom-voice-models',
+    category: 'text',
+    q: '自作・カスタムの音声モデル（.aivmx や RVC モデル、Irodori-TTS 由来のモデル等）は使えますか？',
+    a: 'はい。AivisSpeech にインポートしたカスタム .aivm / .aivmx モデルや MYCOEIROINK は、対象エンジン側で読み込むだけで RukoTalk（本家・Lite 共通）の話者一覧へ自動反映されそのまま使えます。自作の RVC モデル（.onnx / .pth）も、本家 RukoTalk の「📦 モデル管理」から配置・変換して利用できます（学習元・各モデルのライセンスと利用規約を遵守してください）。なお、Irodori-TTS サーバー本体への直接接続窓口は今後の検討項目です。',
+    linkText: '無償エンジン（カスタムモデル案内）を見る',
+    linkHref: '/text/free-engines'
+  },
+  {
     id: 'fix-misread',
     category: 'text',
     q: '配信中に誤読を見つけたとき、配信を止めずに直せますか？',

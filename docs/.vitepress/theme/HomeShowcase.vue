@@ -67,7 +67,7 @@ const pillars = [
           <a :href="withBase('/guide/interface')" class="rt-bento-card rt-bento-card--third">
             <div class="rt-bento-card__meta">共通操作・ホットキー</div>
             <h3>配信中に迷わないヘッダー設計</h3>
-            <p>読み上げ／マイク／主副送出ミュート・手動発話ミニウィンドウ・NCV コメントモニターをヘッダーへ集約。</p>
+            <p>読み上げ／マイク／主副送出ミュート・手動発話ミニウィンドウ・設定プロファイル・NCV コメントモニターをヘッダーへ集約。</p>
             <span class="rt-bento-card__cta">画面の見方を見る →</span>
           </a>
         </div>
@@ -84,7 +84,7 @@ const pillars = [
         </div>
         <div class="diagram-frame rt-home-diagram">
           <span class="rt-zoom-pill" aria-hidden="true">クリックで拡大</span>
-          <img :src="withBase('/images/ecosystem.svg')" alt="RukoTalk Ver.4.1.0 エコシステム全体図" />
+          <img :src="withBase('/images/ecosystem.svg')" alt="RukoTalk Ver.4.2.0 エコシステム全体図" />
           <div class="diagram-caption">RukoTalk（本家）と RukoTalk Lite の役割分担・入力ソース・出力連携の全体像</div>
         </div>
       </section>

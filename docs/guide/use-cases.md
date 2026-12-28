@@ -28,7 +28,7 @@
 - REST / WebSocket / SSE・Read-Only MCP サーバーの設定とトークン発行 → [公開 API v1・MCP](/text/public-api)
 
 ### OBS の配信・録画の開始／終了に連動させたい
-- 配信開始で STT 自動開始、配信終了で字幕クリア・リップシンク一時停止（OBS Studio WebSocket v5 連動） → [テキスト設定（OBS 配信連動）](/text/settings#obs-配信連動オートメーション)
+- 配信開始で STT 自動開始、配信終了で字幕クリア・リップシンク一時停止（OBS Studio WebSocket v5 連動） → [システム・情報（OBS 配信連動）](/system/info#obs-配信連動オートメーション)
 
 ## マイク整音・声変換・文字起こし（VOICE）
 

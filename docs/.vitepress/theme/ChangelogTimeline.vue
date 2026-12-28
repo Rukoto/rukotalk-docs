@@ -37,11 +37,44 @@ const filterTabs: Array<{ id: ChangeTag; label: string }> = [
 
 const releases: ReleaseItem[] = [
   {
+    version: '4.2.0',
+    date: '2026-12-28',
+    title: '設定プロファイル一括切替・OBS シーン連動・会話ターン制御・チャプター記録',
+    summary: '配信構成の一括切替と OBS シーン連動オートメーションを中心に、会話ターン制御・切り抜きチャプター自動記録・コメント翻訳統合・字幕表現強化・安定化を行ったアップデートです。',
+    isLatest: true,
+    changes: [
+      {
+        tag: 'new',
+        text: '設定プロファイル（プリセット）一括切替を追加（本家・Lite 共通）',
+        detail: 'ヘッダーから「雑談」「ゲーム」「離席」などの配信構成を名前付き保存・上書き・改名・削除・1 クリック切替できます。辞書・キャスト・ポート・OBS 連動・認証情報・Webhook URL は全プロファイル共通で保護されます。'
+      },
+      {
+        tag: 'new',
+        text: 'OBS WebSocket シーン連動オートメーションを拡張（本家専用）',
+        detail: 'CurrentProgramSceneChanged を購読し、OBS のシーン切替だけでプロファイル切替・読み上げミュート・STT・ライブ字幕クリア・リップシンク・RVC を自動制御できます。OBS からのシーン一覧取得や接続直後適用オプションにも対応しました。'
+      },
+      {
+        tag: 'new',
+        text: '会話ターン制御 ＆ 切り抜きチャプター自動記録を搭載（本家専用）',
+        detail: '「自分の発話中は話終わりまで待つ」（無音待機・最大待機・未読 3 件割り込み・主送出ミュート連動）および自声マーカーフレーズ／声量ピーク／ホットキー／公開 API（GET /api/v1/chapters・POST /api/v1/chapters/mark）による .txt / .srt 同時出力に対応しました。'
+      },
+      {
+        tag: 'improve',
+        text: 'コメント翻訳 3 本柱統合 ＆ OBS ブラウザー字幕「切り抜き文字」／順送り／最低維持を追加',
+        detail: '本家ではコメント翻訳をテキスト設定タブの独立カードへ統合（Lite はプラグイン連携カードでわんコメ翻訳 4 モード選択）。字幕は cutout プリセット・最大表示行数の文頭順送り・最低表示維持秒数（連続確定追記追従）に対応しました。'
+      },
+      {
+        tag: 'fix',
+        text: 'RVC 変換環境を Python 3.13 へ更新し、リリース前バグチェック修正を実施',
+        detail: '会話ターン制御の STT レベル誤反応／サブ入力混入、チャプター声量ピークのサブ入力除外、ホットキー欄の IME 対応・キャプチャ保護・警告表示、ポップアップ閉鎖、プロファイル切替時の Webhook URL 維持などを修正しました。'
+      }
+    ]
+  },
+  {
     version: '4.1.0',
     date: '2026-12-27',
     title: 'セキュリティ監査対応・安定化・標準辞書拡充 (+155 語)・依存更新',
     summary: 'WebSocket / 公開 API / 設定インポート / パス検証のセキュリティ強化、各種不具合修正、2025〜2026 年向け標準辞書拡充、および主要ランタイム更新を行ったアップデートです。',
-    isLatest: true,
     changes: [
       {
         tag: 'security',
@@ -218,7 +251,7 @@ const releases: ReleaseItem[] = [
 
 const activeTag = ref<ChangeTag>('all')
 const query = ref('')
-const expandedVersions = ref<Set<string>>(new Set(['4.1.0', '4.0.0']))
+const expandedVersions = ref<Set<string>>(new Set(['4.2.0', '4.1.0']))
 
 function toggleVersion(version: string) {
   const next = new Set(expandedVersions.value)
@@ -232,7 +265,7 @@ function expandAll() {
 }
 
 function collapseAll() {
-  expandedVersions.value = new Set(['4.1.0'])
+  expandedVersions.value = new Set(['4.2.0'])
 }
 
 const filteredReleases = computed(() => {

@@ -34,11 +34,11 @@ RukoTalk はライセンス・規約にクリーンな設計を徹底するた�
 
 ## RVC ローカル ONNX 変換モジュール
 
-`.pth` 形式の学習済み声モデルや `ContentVec`（`pytorch_model.bin` / `.safetensors`）を初めてローカル ONNX 変換する際は、ユーザー確認のうえで公式配布元から変換環境（ポータブル Python 3.11 / CPU 版 PyTorch / ONNX / NumPy）を `Tools\RvcConverter` へ自動構築します。
+`.pth` 形式の学習済み声モデルや `ContentVec`（`pytorch_model.bin` / `.safetensors`）を初めてローカル ONNX 変換する際は、ユーザー確認のうえで公式配布元から変換環境（ポータブル Python 3.13 / CPU 版 PyTorch / ONNX / NumPy）を `Tools\RvcConverter` へ自動構築します。
 
 - ダウンロードファイルは SHA-256 ハッシュ検証を行います。
 - 変換時は `torch.load(..., weights_only=True)` を強制し、悪意ある Pickle ペイロードによる任意コード実行を遮断する安全設計です。
 
 ::: warning RVC モデルの利用規約について
-第三者の音声を無断学習したモデルや、TTS ソフトの出力音声を学習元とした RVC モデルは各社規約で禁止されています。詳細は [留意事項など](/notices) をご確認ください。
+配信者自身の声や、ライセンス上派生学習が許可されたオープン音声データ（例: Irodori-TTS 等の許容ライセンス出力）から作成した自作 RVC モデル（`.onnx` / `.pth`）も、そのまま配置・変換して利用できます。ただし、第三者の音声を無断学習したモデルや、再学習を禁じる TTS ソフト（VOICEVOX / Aivis / CeVIO AI / VoiSona / A.I.VOICE / COEIROINK 等）の出力音声を学習元とした RVC モデルは各社規約で禁止されているため使用しないでください。詳細は [留意事項など](/notices) をご確認ください。
 :::
