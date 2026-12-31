@@ -89,3 +89,45 @@ Model Context Protocol（Streamable HTTP / JSON-RPC 2.0）に準拠し、AI エ�
 - **リソース（11 種）**: `rukotalk://info`, `rukotalk://engines`, `rukotalk://voices`, `rukotalk://casts`, `rukotalk://tts/queue`, `rukotalk://subtitles`, `rukotalk://profiles`, `rukotalk://obs/status`, `rukotalk://control/state`, `rukotalk://chapters`, `rukotalk://effects`
 - **ツール（12 種）**: `rukotalk_get_status`, `rukotalk_list_voices`, `rukotalk_list_casts`, `rukotalk_get_queue`, `rukotalk_get_subtitles`, `rukotalk_list_dictionary_words`, `rukotalk_list_asr_dictionary`, `rukotalk_list_profiles`, `rukotalk_get_obs_status`, `rukotalk_get_control_state`, `rukotalk_list_chapters`, `rukotalk_list_effects`
 - Claude Code / Claude Desktop / Cursor / VS Code / Antigravity 向けの設定 JSON は、アプリ内の公開 API 設定ダイアログ **「MCP ＆ 接続ガイド」** タブからワンクリックでコピーできます。
+
+## 外部自動化ツール連携レシピ ＆ 軽量 CLI
+
+RukoTalk 本体に汎用スクリプトエンジンを内蔵する代わりに、`Streamer.bot` / `SAMMI` / `Elgato Stream Deck` / `VoiceAttack` などの外部自動化ツールから公開 API v1 を手軽に呼び出せるスニペットと連携レシピを用意しています。
+
+::: tip トークン保護の推奨手順（環境変数参照）
+画面共有や設定ファイル共有時の誤露出を防ぐため、自動化スクリプトへトークンを直書きせず、Windows のユーザー環境変数 `RUKOTALK_TOKEN` へ保存して参照してください（例: `setx RUKOTALK_TOKEN "rkt_..."`）。
+アプリ内の **「MCP ＆ 接続ガイド」** タブおよびオフライン Playground（`/api/v1/docs`）の **「PowerShell コピー」「curl コピー」** ボタンは、常に環境変数参照形式（`$env:RUKOTALK_TOKEN` / `%RUKOTALK_TOKEN%`）で出力します。
+:::
+
+### PowerShell 1 行呼び出し例
+
+```powershell
+# 単発発話 (要 tts:write / 同一タグの待機中発話を差し替え)
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:65109/api/v1/tts/speak" `
+  -Headers @{ Authorization = "Bearer $env:RUKOTALK_TOKEN" } `
+  -ContentType "application/json; charset=utf-8" `
+  -Body ([System.Text.Encoding]::UTF8.GetBytes('{"text":"配信を開始します！","interruptTag":"announce","replaceExisting":true}'))
+
+# 配信プロファイル切替 (要 control:write)
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:65109/api/v1/profiles/switch" `
+  -Headers @{ Authorization = "Bearer $env:RUKOTALK_TOKEN" } `
+  -ContentType "application/json; charset=utf-8" `
+  -Body ([System.Text.Encoding]::UTF8.GetBytes('{"name":"ゲーム"}'))
+
+# 切り抜きチャプター記録 (要 subtitle:write)
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:65109/api/v1/chapters/mark" `
+  -Headers @{ Authorization = "Bearer $env:RUKOTALK_TOKEN" } `
+  -ContentType "application/json; charset=utf-8" `
+  -Body ([System.Text.Encoding]::UTF8.GetBytes('{"label":"神プレイ"}'))
+```
+
+### 主な外部ツール別の連携パターン
+
+| ツール | おすすめ連携方式 | 主な用途 |
+| :--- | :--- | :--- |
+| **Elgato Stream Deck** | 「システム ＞ 開く」から PowerShell（`-WindowStyle Hidden`）または `curl.exe` を起動 | プロファイル切替・チャプター記録・マイク/STT トグル・定型アナウンス発話 |
+| **Streamer.bot** | C# `Execute C# Code` サブアクションで `Environment.GetEnvironmentVariable("RUKOTALK_TOKEN")` を読み込み `HttpClient` 送信 | タイマー告知・OBS シーン連動演出・統合演出（`/api/v1/effects/trigger`）発火 |
+| **SAMMI** | `HTTP Request`（`127.0.0.1:65109`）または `Command Line` 経由の PowerShell 実行 | 配信ボタン盤からの単発発話・プロファイル切替・クロスドメイン演出発火 |
+| **VoiceAttack** | `Run an Application`（`Window Style: Hidden`）で PowerShell コマンドを実行 | ゲーム／VR 中の音声コマンドによるチャプターピン留め・ミュート切替 |
+
+アプリ内の **「⚙️ システム・情報」＞「🌐 公開 API」＞「MCP ＆ 接続ガイド」** タブ下部の **「外部自動化 ＆ 軽量 CLI スニペット」**、またはオフライン Playground（`http://127.0.0.1:65109/api/v1/docs`）の **「自動化レシピ ＆ CLI」** タブから、各ツール向けの雛形をそのままコピーして利用できます。
