@@ -91,7 +91,7 @@ const faqs: FaqItem[] = [
     id: 'parakeet-kanaria',
     category: 'voice',
     q: '以前の Parakeet 0.6B の案内が見つかりません。どれを入れればよいですか？',
-    a: '現在の推奨・既定モデルは「Kanaria v1.0 INT8」です。リアルタイム途中表示も使いたい場合は「Nemotron 3.5 Japanese INT8」を追加して「ハイブリッド」モードを選択してください。',
+    a: '旧 NVIDIA Parakeet 0.6B モデルは Ver.4.5.0 で廃止され、既定・推奨モデルは「Kanaria v1.0 INT8」へ一本化されました（旧設定が残っていた場合も起動時に自動で Kanaria へ切り替わります）。リアルタイム途中表示も使いたい場合は「Nemotron 3.5 Japanese INT8」を追加して「ハイブリッド」モードを選択してください。',
     linkText: 'モデル管理を見る',
     linkHref: '/voice/models'
   },
@@ -132,7 +132,7 @@ const faqs: FaqItem[] = [
     category: 'trouble',
     q: '配信中に GPU ドライバー異常等で RVC が止まった場合はどうなりますか？',
     a: 'DirectML 推論で GPU 異常を検知した場合、そのセッション限定で自動的に CPU モードへフォールバックし、配信中の無音停止を防ぎます。',
-    linkText: '音声入力・RVC を見る',
+    linkText: 'マイク設定を見る',
     linkHref: '/voice/audio-rvc'
   },
   {

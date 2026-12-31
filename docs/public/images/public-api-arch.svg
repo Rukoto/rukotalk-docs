@@ -70,7 +70,7 @@
   <text x="684" y="162" class="bs">・OBS 音声字幕チャンネル送出 / スタイル更新 / 取得</text>
   <text x="684" y="184" class="bs">・テキスト翻訳（クラウド翻訳は二重同意 ON 時のみ）</text>
   <text x="684" y="206" class="bs">・単語辞書 / ASR 補正辞書（正規表現は既定禁止）</text>
-  <text x="684" y="228" class="bs">・MCP（6 リソース・7 ツール / 完全 Read-Only 診断）</text>
+  <text x="684" y="228" class="bs">・MCP（11 リソース・12 ツール / 完全 Read-Only 診断）</text>
 
   <rect x="666" y="272" width="426" height="114" rx="10" fill="#191B22" stroke="#64748B" stroke-width="1.2" stroke-dasharray="5 4"/>
   <text x="684" y="300" class="bt" fill="#FCA5A5">✕ 完全不可視（遮断領域）</text>

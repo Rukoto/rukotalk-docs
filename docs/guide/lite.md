@@ -27,8 +27,8 @@
 
 - **WebSocket リアルタイム転送**: 公式プラグイン（`/ws/onecomme`・`/ws/ncv`）および OBS 音声字幕（`/ws/voice-subtitle`）の低遅延 WebSocket 連携
 - **有償・クラウド音声合成エンジン（4 種）**: `Aivis Cloud API` / `VoiSona Talk` / `A.I.VOICE` / `CeVIO AI`
-- **マイク整音・RVC・2 人コラボ字幕・多言語翻訳**: 8 段整音・5 バンド声用 EQ・RVC ボイスチェンジャー・コラボ用 STT サブ入力・GGUF / LLM / DeepL 翻訳
-- **外部連携・自動化**: VTube Studio / VMC / VRChat OSC 口パク・OBS Studio WebSocket 配信連動・公開 API v1 / MCP サーバー
+- **マイク整音・RVC・ループバック多言語字幕・翻訳**: 口元ケア・5 バンド声用 EQ・Vocal Rider・RVC（出力音質補正付き）・WASAPI ループバック多言語 STT・自分用デスクトップ字幕・GGUF / LLM / DeepL 翻訳
+- **外部連携・自動化・統合演出**: VTube Studio / VMC / VRChat OSC 口パク・OBS Studio WebSocket 配信連動・クロスドメイン統合演出・公開 API v1 / MCP サーバー
 
 ## 機能比較表
 
@@ -48,12 +48,12 @@
 | **無償エンジン（4 種）＋ OS 標準音声** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応 |
 | **有償・クラウドエンジン（4 種）** | <span class="rt-cmp rt-cmp--best">◎</span>**対応**（Aivis Cloud / VoiSona / A.I.VOICE / CeVIO AI） | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
 | **標準同梱辞書（13 辞書・19,000 語超）** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応（本家と完全同一） |
-| **アクション・イベント・キャスト・プロファイル・NCV モニター** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応 |
-| **ローカル文字起こし（STT）・字幕・声当て** | <span class="rt-cmp rt-cmp--best">◎</span>**WS 字幕・2 段コラボ字幕対応** | <span class="rt-cmp rt-cmp--ok">○</span>対応（HTTP 字幕・SRT・Webhook・声当て） |
-| **マイク整音（8 段・5 バンド EQ）・RVC** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
+| **アクション・イベント・キャスト・プロファイル・NCV モニター・TTS 音質調整** | <span class="rt-cmp rt-cmp--ok">○</span>対応 | <span class="rt-cmp rt-cmp--ok">○</span>対応 |
+| **ローカル文字起こし（STT）・字幕・声当て** | <span class="rt-cmp rt-cmp--best">◎</span>**WS 字幕・ループバック多言語・自分用オーバーレイ対応** | <span class="rt-cmp rt-cmp--ok">○</span>対応（HTTP 字幕・SRT・Webhook・声当て） |
+| **マイク整音（口元ケア・EQ・Vocal Rider）・RVC（出力補正付き）** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
 | **多言語翻訳（GGUF / LLM / DeepL）** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
 | **VTube Studio / VMC / VRChat OSC 連携** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
-| **OBS Studio WebSocket 配信連動** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
+| **OBS WebSocket 配信連動・クロスドメイン統合演出** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
 | **公開 API v1・MCP サーバー** | <span class="rt-cmp rt-cmp--best">◎</span>**対応** | <span class="rt-cmp rt-cmp--no">✕</span><span class="rt-cmp-muted">非搭載</span> |
 
 ## 必要なモジュール・追加が推奨されるモジュール

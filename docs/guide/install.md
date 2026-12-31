@@ -25,7 +25,7 @@ RukoTalk を導入して起動するまでの手順と、動作環境につい�
 | <span class="rt-req rt-req--must">VOICE 必須</span> | **`Microsoft Visual C++ 2015–2022 (x64)`** | STT・RVC・ローカル翻訳 GGUF を利用する場合に必須（未導入だと DLL 読み込みエラー） |
 | <span class="rt-req rt-req--builtin">標準内蔵</span> | **標準辞書（13 辞書）・`Silero VAD`・公式プラグイン** | 配布 ZIP に同梱済み（そのまま利用・導入可） |
 | <span class="rt-req rt-req--rec">強く推奨</span> | **わんコメ / NCV 公式専用プラグイン** | 初回ダイアログまたは設定タブからワンクリック導入 |
-| <span class="rt-req rt-req--rec">推奨</span> | **音声合成エンジン（VOICEVOX / AivisSpeech 等）** | 外部エンジン未導入でも `OS 標準音声専用モード` で即動作可 |
+| <span class="rt-req rt-req--rec">推奨</span> | **音声合成エンジン（VOICEVOX / AivisSpeech 等）** | 外部エンジン未導入でも `OS 標準音声専用モード` で即動作可（本家は OpenAI 互換ローカル HTTP TTS 連携も対応） |
 | <span class="rt-req rt-req--rec">推奨</span> | **仮想オーディオケーブル（`VB-Cable` 等）** | OBS とモニターの 2 系統分離・マイク整音/RVC 送出・2 人コラボ入力に推奨 |
 | <span class="rt-req rt-req--opt">機能別</span> | **外部 AI モデル（`Kanaria` / `DPDFNet` / `ContentVec` 等）** | VOICE 機能を使う場合のみ [モデル管理](/voice/models) から個別導入 |
 

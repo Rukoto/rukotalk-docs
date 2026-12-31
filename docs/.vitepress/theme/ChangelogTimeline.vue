@@ -37,11 +37,64 @@ const filterTabs: Array<{ id: ChangeTag; label: string }> = [
 
 const releases: ReleaseItem[] = [
   {
+    version: '4.5.0',
+    date: '2026-12-30',
+    title: '出力音質強化 3 本柱・WASAPI ループバック多言語字幕・自分用オーバーレイ・統合演出',
+    summary: 'TTS 読み上げ／マイク整音／RVC 出力の 3 領域を外部モジュール不要の純 C# DSP で底上げし、アプリ別ループバック多言語字幕・自分用カンペ字幕オーバーレイ・クロスドメイン統合演出・公開 API / MCP 制御拡張・トレイプロファイル切替を統合した大型アップデートです。',
+    isLatest: true,
+    changes: [
+      {
+        tag: 'new',
+        text: 'TTS 出力整音（前後無音スマートトリム＋モデル別トーン補正）を搭載（本家・Lite 共通）',
+        detail: '「⚙️ テキスト設定 ＞ 🎛️ 音質・無音調整」から、語頭 12 ms・語尾 30 ms を残す前後無音スマートトリミング＆マイクロフェードと、モデル別 4 軸トーン補正（温かみ／明瞭さ／サ行抑え／質感・まとまり、5 種プリセット、安全リミッター -1.0 dBFS、素通し A/B 比較）を調整できます。未設定モデルは完全素通しです。'
+      },
+      {
+        tag: 'new',
+        text: 'マイク口元ケア（吹かれ軽減・リップノイズ除去）＆ 自動音量追従（Vocal Rider）を追加（本家限定）',
+        detail: '「🎙️ マイク設定」に遅延ゼロの吹かれ軽減（De-plosive）、サ行自動保護付きリップノイズ除去（De-click）、および K-weighting 基準で発話音量を目標 dB へ緩やかに揃える自動音量追従（Vocal Rider・無音ホールド付き）を本体単体 DSP で搭載しました（すべて既定 OFF）。'
+      },
+      {
+        tag: 'new',
+        text: 'RVC 出力音質補正（こもり・硬さ緩和・高域エアー）を追加（本家限定）',
+        detail: 'RVC ボコーダー特有の 220 Hz こもり（De-Mud）、3.3 kHz 金属的な硬さ（De-Harsh）、6.5 kHz 以上の高域の細り（Air Exciter・無音/サ行保護付き）を遅延ゼロの純 C# DSP で補正できます。本番出力・ループ試聴ともに即時反映され、RVC おすすめ整音プリセットおよび右クリック個別リセットに対応します。'
+      },
+      {
+        tag: 'new',
+        text: 'WASAPI ループバック STT・多言語オフライン ASR・自分用デスクトップ字幕オーバーレイを追加（本家限定）',
+        detail: '再生デバイス単位および特定アプリ（プロセス）単位の WASAPI ループバックを STT サブ入力へ直接取り込み可能に。SenseVoice Small INT8 / Whisper INT8 による多言語オフライン認識、および OBS/画面共有から自動除外される半透明の自分用カンペ字幕オーバーレイ（原文/訳文/2 段・クリック透過・SRT 保存）を搭載しました。'
+      },
+      {
+        tag: 'new',
+        text: 'クロスドメイン統合演出（言霊ギミック）・公開 API / MCP 制御拡張・トレイプロファイル切替を搭載',
+        detail: '自声 STT キーワード・咳払い・OBS シーン・ホットキー・公開 API を起点に SE・専用ボイス・VTS 表情・VRChat OSC・OBS ソース一時表示・特別字幕を一括発火できます（本家限定）。また最小権限スコープ control:write・MCP Read-Only 参照拡張、およびタスクトレイ右クリックからの配信プロファイル切替（本家・Lite 共通）を追加しました。'
+      },
+      {
+        tag: 'new',
+        text: 'OpenAI 互換ローカル HTTP TTS 連携 ＆ 英語コメント翻訳ナレーター音声を追加（本家限定）',
+        detail: '「🎙️ 無償エンジン」に Irodori-TTS-Server / Qwen3-TTS / speech.cpp 等のローカル ループバック HTTP TTS 連携（既定 OFF・拡張辞書自動スキップ対応）を追加し、「🌐 コメント翻訳」の「原文 ＋ 翻訳」出力時に英語原文専用ボイスを指定できるようになりました。あわせて引用符内（"…" / 「…」 / 『…』）の繰り返し語句圧縮を保護する品質改善（本家・Lite 共通）を実施しました。'
+      },
+      {
+        tag: 'new',
+        text: '配信後チャプター整理（ローカル LLM / 外部 AI プロンプト連携）を追加（本家限定）',
+        detail: '「📝 文字起こし ＞ 💬 テキスト出力・字幕」の「✨ AI整理...」から、配信後の自声 SRT と既存チャプター記録をローカル LLM（Ollama / OpenAI 互換・ループバック限定）または外部 AI 向けコピー＆貼付取込で話題区切り・切り抜き候補へ整理し、YouTube 概要欄（_organized.txt）と編集用（_organized.srt）を別名保存できます（視聴者コメント非参照）。'
+      },
+      {
+        tag: 'breaking',
+        text: '旧 NVIDIA Parakeet 0.6B STT モデルの互換サポートを廃止し、Kanaria v1.0 へ一本化（本家・Lite 共通）',
+        detail: 'コード・モデル管理・クレジット判定から旧 Parakeet 0.6B を削除しました。旧設定ファイルが残っていた場合も読み込み時に自動で Kanaria v1.0 へ安全フォールバックします。'
+      },
+      {
+        tag: 'improve',
+        text: 'マイク設定タブ構成の整理・イベント通知の連発制限（クールダウン）・標準辞書の更新・各種安定化を実施',
+        detail: '「音声入力・RVC」タブを「マイク設定」へ分かりやすく改称し、録音サンプル試聴と A/B 比較の導線を整理。イベント通知タブには同一イベントの連続読み上げを抑える連発制限（0〜300 秒、エモート・リアクションは既定 15 秒、送信者 ID 別／イベント全体判定・本家／Lite 共通）を追加し、あわせて各種標準辞書の語彙拡充と不具合修正を行いました。'
+      }
+    ]
+  },
+  {
     version: '4.2.0',
     date: '2026-12-28',
     title: '設定プロファイル一括切替・OBS シーン連動・会話ターン制御・チャプター記録',
     summary: '配信構成の一括切替と OBS シーン連動オートメーションを中心に、会話ターン制御・切り抜きチャプター自動記録・コメント翻訳統合・字幕表現強化・安定化を行ったアップデートです。',
-    isLatest: true,
     changes: [
       {
         tag: 'new',
@@ -251,7 +304,7 @@ const releases: ReleaseItem[] = [
 
 const activeTag = ref<ChangeTag>('all')
 const query = ref('')
-const expandedVersions = ref<Set<string>>(new Set(['4.2.0', '4.1.0']))
+const expandedVersions = ref<Set<string>>(new Set(['4.5.0', '4.2.0']))
 
 function toggleVersion(version: string) {
   const next = new Set(expandedVersions.value)
@@ -265,7 +318,7 @@ function expandAll() {
 }
 
 function collapseAll() {
-  expandedVersions.value = new Set(['4.2.0'])
+  expandedVersions.value = new Set(['4.5.0'])
 }
 
 const filteredReleases = computed(() => {

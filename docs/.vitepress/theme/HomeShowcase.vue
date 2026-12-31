@@ -39,14 +39,14 @@ const pillars = [
           <a :href="withBase('/text/overview')" class="rt-bento-card rt-bento-card--wide">
             <div class="rt-bento-card__meta">TEXT パイプライン ／ 最大 9 エンジン</div>
             <h3>弾幕でも固まらない高精度な読み上げ</h3>
-            <p>わんコメ / NCV 専用プラグイン（HTTP / WS 65109）で構造化受信し、13 辞書（19,075 語）・アクセント・アクション・キャスト編成を経て無償／有償／クラウド／OS 標準で同時併用再生します。</p>
+            <p>わんコメ / NCV 専用プラグイン（HTTP / WS 65109）で構造化受信し、13 辞書・アクセント・アクション・キャスト編成・モデル別 TTS 音質補正を経て無償／有償／クラウド／OS 標準で同時併用再生します。</p>
             <span class="rt-bento-card__cta">TEXT の全体像を見る →</span>
           </a>
 
           <a :href="withBase('/voice/overview')" class="rt-bento-card rt-bento-card--wide">
             <div class="rt-bento-card__meta">VOICE パイプライン ／ 単一マイク共有</div>
             <h3>整音・RVC・コラボ字幕・口パクを一気通貫</h3>
-            <p>1 本のマイクから 8 段整音・5 バンド声用 EQ・先読み咳払い遮断を通し、2 人コラボ字幕・多言語翻訳・声当て・RVC・VTube / VMC / VRChat 口パクへ分岐します。</p>
+            <p>1 本のマイクから口元ケア・AI 抑噪・5 バンド声用 EQ・Vocal Rider・先読み咳払い遮断を通し、ループバック多言語字幕・自分用カンペ字幕・RVC（出力音質補正付き）・口パク・統合演出へ分岐します。</p>
             <span class="rt-bento-card__cta">VOICE の全体像を見る →</span>
           </a>
 
@@ -84,7 +84,7 @@ const pillars = [
         </div>
         <div class="diagram-frame rt-home-diagram">
           <span class="rt-zoom-pill" aria-hidden="true">クリックで拡大</span>
-          <img :src="withBase('/images/ecosystem.svg')" alt="RukoTalk Ver.4.2.0 エコシステム全体図" />
+          <img :src="withBase('/images/ecosystem.svg')" alt="RukoTalk Ver.4.5.0 エコシステム全体図" />
           <div class="diagram-caption">RukoTalk（本家）と RukoTalk Lite の役割分担・入力ソース・出力連携の全体像</div>
         </div>
       </section>

@@ -50,6 +50,7 @@ curl.exe -H "Authorization: Bearer rkt_YOUR_TOKEN" http://127.0.0.1:65109/api/v1
 | `subtitle:write` | ライブ字幕送出・スタイル更新・字幕消去・切り抜きチャプター記録 |
 | `translate:run` | テキスト翻訳実行（外部クラウド翻訳は二重同意時のみ許可） |
 | `dictionary:write` | ユーザー単語辞書・音声認識補正辞書の登録／更新（2 文字以上必須） |
+| `control:write` | 配信プロファイル切替・マイク／STT／RVC 制御・クロスドメイン統合演出の直接発火 |
 | `mcp` | Read-Only MCP サーバー（`/mcp/v1`）専用。**書き込み系スコープとは同時付与不可（構造的排他）** |
 
 ## 上流規約保護（Zero-Metadata 完全隔離）
@@ -66,22 +67,25 @@ curl.exe -H "Authorization: Bearer rkt_YOUR_TOKEN" http://127.0.0.1:65109/api/v1
 
 | 分類 | 主なパス | 概要 |
 | :--- | :--- | :--- |
-| **System / Docs** | `GET /api/v1/health`, `/info`, `/engines`, `/voices`, `/casts`, `/openapi.json`, `/docs` | 稼働状態・キャッシュ済みエンジン状態・話者・キャスト・仕様取得 |
-| **TTS** | `GET /api/v1/tts/queue`, `POST /api/v1/tts/speak`, `/pause`, `/resume`, `/mute`, `/unmute`, `/skip`, `/clear` | 公開 API 由来キューの確認・発話投入・再生制御 |
+| **System / Docs** | `GET /api/v1/health`, `/info`, `/engines`, `/voices`, `/casts`, `/openapi.json`, `/docs` | 稼働状態・キャッシュ済みエンジン状態（無償/ローカル HTTP TTS/有償/クラウド全 10 エンジン）・話者・キャスト・仕様取得 |
+| **TTS** | `GET /api/v1/tts/queue`, `POST /api/v1/tts/speak`, `/pause`, `/resume`, `/mute`, `/unmute`, `/skip`, `/clear` | 公開 API 由来キューの確認・発話投入（`interruptTag` / `replaceExisting` による同一タグ差し替え対応）・再生制御 |
 | **Subtitles** | `GET/DELETE /api/v1/subtitles`, `GET/POST/DELETE /api/v1/subtitles/{channel}`, `PATCH .../style` | OBS 音声字幕の送出・スタイル変更（`standard` / `pop` / `cinema` / `neon` / `frosted` / `cutout` / `custom`・`maxLines`・`minHoldSeconds`）・消去（2 段コラボレーン対応） |
 | **Chapters** | `GET /api/v1/chapters`, `POST /api/v1/chapters/mark` | 切り抜きチャプター記録の一覧参照（`read`）と現在時刻ピン留め（`subtitle:write`・自声／手動由来のみ） |
+| **Profiles** | `GET /api/v1/profiles`, `POST /api/v1/profiles/switch` | 保存済み配信プロファイル一覧の参照（`read`）と切替（`control:write`） |
+| **OBS / Control** | `GET /api/v1/obs/status`, `GET /api/v1/control/state`, `POST /api/v1/control/action` | キャッシュ済み OBS 連動状態・配信コントロール状態の参照（`read`）とマイク／STT／RVC 制御（`control:write`） |
+| **Effects** | `GET /api/v1/effects`, `POST /api/v1/effects/trigger` | クロスドメイン統合演出（言霊ギミック）ルール一覧の参照（`read`）と公開 API 許可済みルールの発火（`control:write`） |
 | **Translation / Dictionary** | `POST /api/v1/translate`, `GET/POST /api/v1/dictionary/words`, `/dictionary/asr` | テキスト翻訳・単語辞書／ASR 補正辞書の検索と登録 |
-| **SSE** | `GET /api/v1/events/stream` | `Last-Event-ID` / `sinceSeq` リプレイ・既知トピック検証（最大 32 パターン）対応のリアルタイムイベント配信 |
+| **SSE** | `GET /api/v1/events/stream` | `Last-Event-ID`（CORS ヘッダー許可済み） / `sinceSeq` リプレイ・既知トピック検証（最大 32 パターン）対応のリアルタイムイベント配信 |
 
 ### WebSocket 統合チャンネル（`ws://127.0.0.1:65109/ws/v1`）
 
 - Upgrade ヘッダー認証（Node.js / Python / C# 向け）および初回 `auth` フレーム認証（ブラウザー / OBS 向け）に対応します（未認証待機セッションには独立した同時接続上限［既定 4］と認証タイムアウトが適用され、トークン失効や `API 遮断` 時は即時切断されます）。
-- `subscribe`（`sinceSeq` リプレイ・既知トピック検証対応、最大 32 パターン）で `tts.*` / `stt.*` / `subtitle.*` / `engine.health` / `audio.level` を購読でき、双方向 RPC（`tts.speak`・`subtitle.publish` 等）も実行できます。
+- `subscribe`（`sinceSeq` リプレイ・既知トピック検証対応、最大 32 パターン）で `tts.*` / `stt.*` / `subtitle.*` / `engine.health` / `audio.level` / `profile.switched` / `obs.*` / `control.state` / `effect.triggered` を購読でき、双方向 RPC（`tts.speak`・`subtitle.publish`・`subtitle.clear`［`lane: "main" | "sub"` 対応］等）も実行できます。
 
 ### MCP サーバー（`POST /mcp/v1` / 完全 Read-Only）
 
-Model Context Protocol（Streamable HTTP / JSON-RPC 2.0）に準拠し、AI エージェントによる安全な状態診断・辞書検索向けに **6 リソース・7 ツール（完全 Read-Only）** を提供します。
+Model Context Protocol（Streamable HTTP / JSON-RPC 2.0）に準拠し、AI エージェントによる安全な状態診断・辞書検索向けに **11 リソース・12 ツール（完全 Read-Only）** を提供します。
 
-- **リソース（6 種）**: `rukotalk://info`, `rukotalk://engines`, `rukotalk://voices`, `rukotalk://casts`, `rukotalk://tts/queue`, `rukotalk://subtitles`
-- **ツール（7 種）**: `rukotalk_get_status`, `rukotalk_list_voices`, `rukotalk_list_casts`, `rukotalk_get_queue`, `rukotalk_get_subtitles`, `rukotalk_list_dictionary_words`, `rukotalk_list_asr_dictionary`
+- **リソース（11 種）**: `rukotalk://info`, `rukotalk://engines`, `rukotalk://voices`, `rukotalk://casts`, `rukotalk://tts/queue`, `rukotalk://subtitles`, `rukotalk://profiles`, `rukotalk://obs/status`, `rukotalk://control/state`, `rukotalk://chapters`, `rukotalk://effects`
+- **ツール（12 種）**: `rukotalk_get_status`, `rukotalk_list_voices`, `rukotalk_list_casts`, `rukotalk_get_queue`, `rukotalk_get_subtitles`, `rukotalk_list_dictionary_words`, `rukotalk_list_asr_dictionary`, `rukotalk_list_profiles`, `rukotalk_get_obs_status`, `rukotalk_get_control_state`, `rukotalk_list_chapters`, `rukotalk_list_effects`
 - Claude Code / Claude Desktop / Cursor / VS Code / Antigravity 向けの設定 JSON は、アプリ内の公開 API 設定ダイアログ **「MCP ＆ 接続ガイド」** タブからワンクリックでコピーできます。

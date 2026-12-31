@@ -18,11 +18,11 @@ const consoleMeta = computed(() => {
       heading: 'HTTP / WebSocket 65109 で構造化受信',
       rows: [
         { step: '入力', title: 'わんコメ / NCV 専用プラグイン', sub: 'WebSocket リアルタイム転送（切断時は HTTP へ自動切替）' },
-        { step: '変換', title: '13 辞書（19,075 語）＋ アクション ＋ キャスト', sub: '高速インデックス置換・アクセント核・発動確率・必死 BAN' },
-        { step: '再生', title: '無償 4 種 ＋ 商用 / クラウド 4 種 ＋ OS 標準音声', sub: '主出力 ＋ OBS 仮想オーディオ副出力の 2 系統同時再生' }
+        { step: '変換', title: '13 辞書（19,177 語）＋ アクション ＋ キャスト', sub: '高速インデックス置換・アクセント核・発動確率・必死 BAN' },
+        { step: '再生', title: '無償 4 種 ＋ 商用 / クラウド 4 種 ＋ OS 標準音声', sub: 'モデル別 TTS 音質補正・無音スマートトリム・2 系統同時再生' }
       ],
       metrics: [
-        { k: '標準辞書', v: '19,075 語' },
+        { k: '標準辞書', v: '19,177 語' },
         { k: '対応エンジン', v: '全 9 種' },
         { k: '受信方式', v: '非同期キュー' }
       ],
@@ -34,8 +34,8 @@ const consoleMeta = computed(() => {
     return {
       heading: '初期状態 OFF（待機時負荷ゼロ）',
       rows: [
-        { step: '整音', title: '8 段階マイク整音 ＋ 5 バンド声用 EQ', sub: 'AI ノイズ抑制（DPDFNet / GTCRN）・先読み咳払い遮断・倍音診断' },
-        { step: '認識', title: 'Kanaria v1.0 / Nemotron 3.5 ＋ コラボ副入力', sub: 'WebSocket 字幕・2 段コラボ字幕・GGUF 翻訳・VRChat OSC' },
+        { step: '整音', title: '口元ケア・AI 抑噪・5 バンド EQ・Vocal Rider', sub: '吹かれ/リップ音除去・DPDFNet/GTCRN・先読み咳払い遮断・RVC 出力補正' },
+        { step: '認識', title: 'Kanaria / Nemotron / SenseVoice ＋ ループバック', sub: 'WS 字幕・2 段コラボ字幕・自分用カンペ字幕・GGUF 翻訳・OSC' },
         { step: '連携', title: 'RVC 変換 ＆ 3 方式口パク連携', sub: 'VTube Studio（WS）・VMC（UDP 39539）・VRChat OSC 口パク' }
       ],
       metrics: [
@@ -52,7 +52,7 @@ const consoleMeta = computed(() => {
     rows: [
       { step: '保護', title: 'DPAPI Bearer トークン ＆ 緊急遮断', sub: 'public_api_auth.dat 暗号化・二層レート制限・ヘッダー即遮断' },
       { step: 'API', title: 'REST / WebSocket / SSE ＋ オフライン Docs', sub: 'TTS・OBS 字幕・翻訳・辞書連携・/api/v1/docs・OpenAPI 3.1' },
-      { step: 'MCP', title: 'Read-Only MCP サーバー（/mcp/v1）', sub: '6 リソース・7 ツール（書込排他）・視聴者コメントは完全不可視' }
+      { step: 'MCP', title: 'Read-Only MCP サーバー（/mcp/v1）', sub: '11 リソース・12 ツール（書込排他）・視聴者コメントは完全不可視' }
     ],
     metrics: [
       { k: 'MCP 権限', v: 'Read-Only' },
@@ -75,7 +75,7 @@ const consoleMeta = computed(() => {
           <div class="rt-brand-lockup__wordmark">
             <div class="rt-brand-lockup__name-row">
               <span class="rt-brand-lockup__name">RukoTalk</span>
-              <span class="rt-brand-lockup__ver">Ver.4.2.0</span>
+              <span class="rt-brand-lockup__ver">Ver.4.5.0</span>
             </div>
             <span class="rt-brand-lockup__sub">るこトーク 公式ドキュメント</span>
           </div>

@@ -70,7 +70,7 @@ const recommendation = computed(() => {
     links.push({ title: '有償・クラウドエンジン', desc: 'Aivis Cloud / VoiSona / A.I.VOICE / CeVIO AI', href: '/text/commercial-engines' })
   }
   if (s.has('voiceClean')) {
-    links.push({ title: '音声入力・RVC・5 バンド EQ', desc: '単一マイク 8 段整音・咳払い遮断・RVC 変換', href: '/voice/audio-rvc' })
+    links.push({ title: 'マイク設定・RVC・5 バンド EQ', desc: '単一マイク 8 段整音・咳払い遮断・RVC 変換', href: '/voice/audio-rvc' })
   }
   if (s.has('stt')) {
     links.push({ title: '文字起こし・字幕・翻訳', desc: 'Kanaria / Nemotron・2 段コラボ字幕・声当て', href: '/voice/stt' })

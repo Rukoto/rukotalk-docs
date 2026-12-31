@@ -1,5 +1,20 @@
 import { defineConfig } from 'vitepress'
 
+const rControl = /[\u0000-\u001f]/g
+const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g
+const rCombining = /[\u0300-\u036F]/g
+const slugifyNfc = (str: string): string =>
+  str
+    .normalize('NFKD')
+    .replace(rCombining, '')
+    .replace(rControl, '')
+    .replace(rSpecial, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/^(\d)/, '_$1')
+    .toLowerCase()
+    .normalize('NFC')
+
 export default defineConfig({
   lang: 'ja-JP',
   title: 'RukoTalk',
@@ -8,6 +23,12 @@ export default defineConfig({
   appearance: 'dark',
   lastUpdated: false,
   cleanUrls: false,
+
+  markdown: {
+    anchor: {
+      slugify: slugifyNfc
+    }
+  },
 
   head: [
     ['link', { rel: 'icon', href: '/rukotalk-docs/favicon.ico' }],
@@ -65,7 +86,7 @@ export default defineConfig({
         text: 'VOICE（声から整音・変換・認識へ）',
         items: [
           { text: 'VOICE の全体像と流れ', link: '/voice/overview' },
-          { text: '音声入力・RVC', link: '/voice/audio-rvc' },
+          { text: 'マイク設定', link: '/voice/audio-rvc' },
           { text: 'モデル管理', link: '/voice/models' },
           { text: '文字起こし・出力連携', link: '/voice/stt' },
           { text: '補正辞書', link: '/voice/asr-dictionary' },

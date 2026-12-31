@@ -17,6 +17,7 @@
 ### 3. VRChat OSC 口パク（UDP）
 - [文字起こし（STT）](/voice/stt) の OSC 送信先設定を共有し、VRChat アバターへ口パクパラメーターを送信します。
 - 送信方式は **CustomFloat**（既定 `/avatar/parameters/MouthOpen`）・**VoiceFloat**（`/avatar/parameters/Voice`）・**VisemeInt**（`/avatar/parameters/Viseme`）の 3 種類に対応します。
+- 字幕送信先 OSC アドレス（既定 `/chatbox/input`）は任意アドレスへ変更でき、`/chatbox/input` 以外を指定した場合は汎用 OSC 文字列（`,s`）形式で送信（VRChat 用タイピング通知は抑止）されます。
 - 2 人コラボ用 STT サブ入力（相手音声）の認識結果は、VRChat OSC チャットボックスおよびパラメーター送信の対象外です（自分の声のみ反応）。
 
 ## VTube Studio 接続手順の概要
@@ -28,4 +29,8 @@
 
 ::: tip OBS 配信連動での自動一時停止
 [システム・情報（OBS 配信連動）](/system/info#obs-配信連動オートメーション) を有効にすると、配信終了時にリップシンク（VTube Studio / VMC / VRChat OSC）を自動で一時停止し、次の配信開始時に自動再開できます。一時停止中でも、タブ上部のバナーにある `▶ 再開` ボタンからいつでも手動で再開できます。
+:::
+
+::: tip クロスドメイン統合演出（言霊ギミック）との連携
+[システム・情報（クロスドメイン統合演出）](/system/info#クロスドメイン統合演出-言霊ギミック・本家限定) を使うと、自声キーワード・咳払い・OBS シーン・ホットキー・公開 API を起点に、VTube Studio 表情ホットキーや VRChat OSC パラメーターを SE・専用ボイス・OBS ソース一時表示などと一括発火できます。
 :::
